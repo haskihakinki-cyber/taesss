@@ -1,0 +1,436 @@
+<!DOCTYPE html>  <html lang="kk">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>DamuEnbek | Сенімділік пен Даму</title>  <!-- Шрифты и Иконки -->  
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">  
+<script src="https://unpkg.com/lucide@latest"></script>  
+  
+<style>  
+    :root {  
+        --primary: #00f2ff;  
+        --accent: #ffd700;  
+        --ny-grad: linear-gradient(45deg, #ff4d4d, #b30000);  
+        --bg: #020408;  
+        --glass: rgba(20, 20, 30, 0.75); /* Более темное стекло для читаемости */  
+        --glass-card: rgba(255, 255, 255, 0.08);  
+        --border: rgba(255, 255, 255, 0.15);  
+    }  
+
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }  
+      
+    body {   
+        background: var(--bg);   
+        color: white;   
+        font-family: 'Montserrat', sans-serif;   
+        overflow-x: hidden;  
+        min-height: 100vh;  
+    }  
+
+    /* --- АНИМИРОВАННЫЙ ФОН (СЛАЙДШОУ) --- */  
+    .bg-slider {  
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;  
+        z-index: -2;  
+        overflow: hidden;  
+    }  
+    .bg-slide {  
+        position: absolute; top: 0; left: 0; width: 100%; height: 100%;  
+        background-size: cover; background-position: center;  
+        opacity: 0;  
+        animation: slideShow 20s infinite linear;  
+        filter: brightness(0.4) blur(3px); /* Затемнение и размытие */  
+    }  
+    /* Разные картинки для слайдов */  
+    .slide-1 { background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1080&q=80'); animation-delay: 0s; }  
+    .slide-2 { background-image: url('https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1080&q=80'); animation-delay: 6s; }  
+    .slide-3 { background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1080&q=80'); animation-delay: 13s; }  
+
+    @keyframes slideShow {  
+        0% { opacity: 0; transform: scale(1); }  
+        5% { opacity: 1; }  
+        33% { opacity: 1; }  
+        38% { opacity: 0; transform: scale(1.1); }  
+        100% { opacity: 0; }  
+    }  
+
+    /* Затемняющий слой поверх картинок */  
+    .overlay {  
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;  
+        background: rgba(2, 4, 8, 0.7);  
+        z-index: -1;  
+    }  
+
+    /* --- ХЕДЕР И АКЦИЯ --- */  
+    .ny-header {  
+        background: var(--ny-grad);  
+        padding: 12px; text-align: center;  
+        font-family: 'Unbounded', sans-serif;  
+        font-size: 0.75rem; font-weight: 700;  
+        box-shadow: 0 4px 20px rgba(255, 77, 77, 0.5);  
+        position: relative; overflow: hidden; z-index: 101;  
+    }  
+    .ny-header::after {  
+        content: ''; position: absolute; top: -50%; left: -50%;  
+        width: 200%; height: 200%; background: linear-gradient(transparent, rgba(255,255,255,0.3), transparent);  
+        transform: rotate(45deg); animation: shine 3s infinite;  
+    }  
+    @keyframes shine { 0% { left: -100%; } 100% { left: 100%; } }  
+
+    header {  
+        padding: 20px; display: flex; justify-content: space-between; align-items: center;  
+        backdrop-filter: blur(15px); background: rgba(0,0,0,0.3);  
+        position: sticky; top: 0; z-index: 100;  
+        border-bottom: 1px solid var(--border);  
+    }  
+    .logo { font-family: 'Unbounded', sans-serif; color: var(--primary); font-size: 1.3rem; text-shadow: 0 0 10px rgba(0, 242, 255, 0.5); }  
+
+    /* --- ГЛАВНЫЙ ЭКРАН --- */  
+    .hero { padding: 40px 20px; text-align: center; }  
+    .hero h1 { font-size: 2rem; font-weight: 800; margin-bottom: 15px; line-height: 1.2; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }  
+    .hero span { color: var(--primary); }  
+      
+    .trust-shield {  
+        display: flex; align-items: center; justify-content: center;  
+        gap: 8px; margin-bottom: 25px; color: var(--accent);  
+        font-weight: 700; font-size: 0.8rem; text-transform: uppercase;  
+        background: rgba(255, 215, 0, 0.1); padding: 8px 15px; border-radius: 50px;  
+        display: inline-flex; border: 1px solid rgba(255, 215, 0, 0.3);  
+    }  
+
+    .hero-img-container {  
+        position: relative; margin: 30px 0;  
+        border-radius: 25px; overflow: hidden;  
+        border: 1px solid var(--primary);  
+        box-shadow: 0 0 40px rgba(0, 242, 255, 0.15);  
+    }  
+    .hero-img { width: 100%; display: block; filter: brightness(0.9); transition: transform 0.5s; }  
+    .hero-label {  
+        position: absolute; bottom: 15px; left: 15px;  
+        background: rgba(0,0,0,0.8); padding: 8px 15px;  
+        border-radius: 50px; font-size: 0.75rem; border: 1px solid var(--primary);  
+        color: white; backdrop-filter: blur(5px);  
+    }  
+
+    /* --- УСЛУГИ --- */  
+    .section-title { padding: 0 20px; font-family: 'Unbounded'; font-size: 1.3rem; margin-bottom: 20px; border-left: 4px solid var(--primary); margin-left: 20px; padding-left: 15px; }  
+      
+    .services-grid {   
+        display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; padding: 0 20px;   
+    }  
+    .service-card {  
+        background: var(--glass-card); border: 1px solid var(--border);  
+        padding: 20px; border-radius: 20px; transition: 0.3s;  
+        display: flex; flex-direction: column; justify-content: space-between;  
+        backdrop-filter: blur(10px);  
+    }  
+    .service-card:active { transform: scale(0.97); background: rgba(0, 242, 255, 0.15); }  
+    .service-card i { color: var(--primary); margin-bottom: 12px; }  
+    .service-card h3 { font-size: 0.95rem; margin-bottom: 5px; }  
+    .service-card p { font-size: 0.7rem; color: #aaa; }  
+
+    /* --- О НАС --- */  
+    .about-section {  
+        margin: 50px 20px; background: var(--glass);  
+        padding: 30px; border-radius: 30px; border: 1px solid var(--border);  
+        backdrop-filter: blur(15px);  
+    }  
+    .about-section h2 { color: var(--primary); margin-bottom: 15px; font-size: 1.2rem; font-family: 'Unbounded'; }  
+    .about-text { font-size: 0.9rem; color: #ddd; line-height: 1.6; }  
+      
+    .branches { display: flex; gap: 10px; margin-top: 25px; }  
+    .branch-card {  
+        flex: 1; background: rgba(255,255,255,0.05);  
+        padding: 15px; border-radius: 15px; text-align: center; border: 1px solid var(--border);  
+    }  
+    .branch-card b { display: block; color: var(--primary); font-size: 0.85rem; }  
+    .branch-card small { font-size: 0.7rem; color: #888; }  
+
+    /* --- ОТЗЫВЫ --- */  
+    .reviews-container {   
+        display: flex; overflow-x: auto; gap: 15px; padding: 0 20px 20px 20px;   
+        scrollbar-width: none;   
+    }  
+    .reviews-container::-webkit-scrollbar { display: none; }  
+      
+    .review {  
+        min-width: 280px; background: #0e121b; padding: 25px;  
+        border-radius: 20px; border: 1px solid var(--border);  
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);  
+    }  
+    .stars { color: var(--accent); letter-spacing: 2px; font-size: 0.8rem; }  
+    .review-text { font-size: 0.85rem; margin-top: 12px; color: #ccc; line-height: 1.5; font-style: italic; }  
+    .review-author { margin-top: 15px; font-weight: 700; color: white; font-size: 0.9rem; display: block; }  
+
+    /* --- ФУТЕР --- */  
+    .footer-cta {  
+        text-align: center; padding: 50px 20px;   
+        background: linear-gradient(to top, #000 20%, transparent);  
+        margin-top: 40px;  
+    }  
+    .mail-link { color: var(--primary); text-decoration: none; font-weight: 700; font-size: 1.1rem; }  
+
+    /* --- КНОПКИ --- */  
+    .wa-float {  
+        position: fixed; bottom: 30px; right: 25px;  
+        background: #25D366; width: 65px; height: 65px;  
+        border-radius: 50%; display: flex; align-items: center; justify-content: center;  
+        box-shadow: 0 10px 30px rgba(37, 211, 102, 0.5); z-index: 1000;  
+        transition: transform 0.3s;  
+        animation: pulse 2s infinite;  
+    }  
+    .wa-float:active { transform: scale(0.9); }  
+      
+    @keyframes pulse {   
+        0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }   
+        70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }   
+        100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }   
+    }  
+
+    /* --- МОДАЛЬНОЕ ОКНО --- */  
+    .modal {  
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;  
+        background: rgba(0,0,0,0.85); display: none; z-index: 2000;  
+        padding: 20px; backdrop-filter: blur(8px);  
+    }  
+    .modal-content {  
+        background: #151a23; padding: 35px 25px; border-radius: 30px;  
+        border: 1px solid var(--primary);   
+        position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);  
+        width: 90%; max-width: 400px;  
+        box-shadow: 0 0 50px rgba(0, 242, 255, 0.2);  
+        text-align: center;  
+    }  
+    .modal-btn {  
+        display: flex; align-items: center; justify-content: center; gap: 10px;  
+        width: 100%; padding: 15px; border-radius: 15px;  
+        border: none; font-weight: 700; font-family: 'Montserrat';  
+        margin-top: 15px; cursor: pointer; font-size: 1rem;  
+    }  
+    .btn-wa { background: #25D366; color: white; box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3); }  
+    .btn-close { background: transparent; color: #888; border: 1px solid #333; margin-top: 10px; }  
+
+</style>
+
+</head>  
+<body>  <!-- Анимированный фон (Слайдшоу) -->  
+<div class="bg-slider">  
+    <div class="bg-slide slide-1"></div>  
+    <div class="bg-slide slide-2"></div>  
+    <div class="bg-slide slide-3"></div>  
+</div>  
+<!-- Затемнение фона -->  
+<div class="overlay"></div>  
+
+<div class="ny-header">  
+    🎄 ЖАҢА ЖЫЛДЫҚ АКЦИЯ: БАРЛЫҚ ҚЫЗМЕТКЕ -10% ЖЕҢІЛДІК! 🎁  
+</div>  
+
+<header>  
+    <div class="logo">DamuEnbek</div>  
+    <i data-lucide="menu" color="white"></i>  
+</header>  
+
+<section class="hero">  
+    <div class="trust-shield">  
+        <i data-lucide="shield-check" size="16"></i> Ресми & Сенімді  
+    </div>  
+    <h1>Біз сіздің <span>Болашағыңызды</span> Бірге құраймыз</h1>  
+    <p style="font-size: 0.9rem; color: #ccc; margin-top: 10px;">Қазақстан бойынша кәсіби қаржылық, бухгалтерлік және заңгерлік көмек</p>  
+      
+    <div class="hero-img-container">  
+        <img src="https://images.unsplash.com/photo-1556742044-3c52d6e88c62?auto=format&fit=crop&w=800&q=80" class="hero-img" alt="Көмек көрсету">  
+        <div class="hero-label">🤝 Сарапшылар сізбен байланыста</div>  
+    </div>  
+</section>  
+
+<h2 class="section-title">Қызметтер</h2>  
+<div class="services-grid">  
+    <div class="service-card" onclick="openModal('grant')">  
+        <i data-lucide="coins" size="32"></i>  
+        <h3>Гранттар</h3>  
+        <p>400 АЕК алу</p>  
+    </div>  
+    <div class="service-card" onclick="openModal('pension')">  
+        <i data-lucide="landmark" size="32"></i>  
+        <h3>Зейнетақы</h3>  
+        <p>Заңды шешіп алу</p>  
+    </div>  
+    <div class="service-card" onclick="openModal('ip')">  
+        <i data-lucide="briefcase" size="32"></i>  
+        <h3>ИП / ЖК</h3>  
+        <p>Ашу / Жабу / Кілт</p>  
+    </div>  
+    <div class="service-card" onclick="openModal('buh')">  
+        <i data-lucide="calculator" size="32"></i>  
+        <h3>Бухгалтерия</h3>  
+        <p>Отчеттар тапсыру</p>  
+    </div>  
+    <div class="service-card" onclick="openModal('posobia')">  
+        <i data-lucide="baby" size="32"></i>  
+        <h3>Жәрдемақы</h3>  
+        <p>АСП / Декрет</p>  
+    </div>  
+    <div class="service-card" onclick="openModal('egov')">  
+        <i data-lucide="fingerprint" size="32"></i>  
+        <h3>Egov / ХҚКО</h3>  
+        <p>Анықтамалар</p>  
+    </div>  
+</div>  
+
+<section class="about-section">  
+    <h2>Біз туралы</h2>  
+    <p class="about-text">  
+        <b>DamuEnbek</b> — 2020 жылдан бері нарықта. Біздің команда бухгалтерлік есеп, заңгерлік кеңес және мемлекеттік гранттар бойынша 5000-нан астам клиентке сәтті қызмет көрсетті.  
+        <br><br>  
+        Біз әрбір іске жауапкершілікпен қараймыз және нәтижеге кепілдік береміз.  
+    </p>  
+      
+    <div class="branches">  
+        <div class="branch-card">  
+            <b>Алматы</b>  
+            <small>Бас кеңсе</small>  
+        </div>  
+        <div class="branch-card">  
+            <b>Онлайн</b>  
+            <small>Бүкіл ҚР</small>  
+        </div>  
+    </div>  
+</section>  
+
+<h2 class="section-title">Клиенттер пікірі</h2>  
+<div class="reviews-container">  
+    <!-- Отзыв 1 -->  
+    <div class="review">  
+        <div class="stars">★★★★★</div>  
+        <p class="review-text">"Грант алуға өтініш бердік, бизнес-жоспарды керемет жазып берді. Комиссиядан сүрінбей өттім. Рахмет!"</p>  
+        <span class="review-author">Мейірбек Қ.</span>  
+    </div>  
+    <!-- Отзыв 2 -->  
+    <div class="review">  
+        <div class="stars">★★★★★</div>  
+        <p class="review-text">"ИП отчеттарымды уақытылы тапсырып отырады. Бухгалтер жалдағаннан әлдеқайда арзан әрі сенімді."</p>  
+        <span class="review-author">Айгүл С. (Кәсіпкер)</span>  
+    </div>  
+    <!-- Отзыв 3 -->  
+    <div class="review">  
+        <div class="stars">★★★★★</div>  
+        <p class="review-text">"Декреттік төлемдерімді есептеп, құжаттарымды дұрыстап берді. Өте ризамын."</p>  
+        <span class="review-author">Жанар О.</span>  
+    </div>  
+    <!-- Отзыв 4 -->  
+    <div class="review">  
+        <div class="stars">★★★★★</div>  
+        <p class="review-text">"Зейнетақы жинағымды тіс емдеуге шешіп алдым. Барлығын заңды түрде жасап берді."</p>  
+        <span class="review-author">Ерлан Т.</span>  
+    </div>  
+    <!-- Отзыв 5 -->  
+    <div class="review">  
+        <div class="stars">★★★★☆</div>  
+        <p class="review-text">"Каспи магазин ашуға көмектесті. Жылдам әрі түсінікті."</p>  
+        <span class="review-author">Асхат Б.</span>  
+    </div>  
+</div>  
+
+<div class="footer-cta">  
+    <p style="font-size: 0.9rem; color:#888; margin-bottom: 10px;">Сұрақтарыңыз бар ма?</p>  
+    <a href="mailto:damuenbek@mail.ru" class="mail-link">damuenbek@mail.ru</a>  
+    <div style="margin-top: 30px; opacity: 0.4; font-size: 0.7rem;">  
+        © 2026 DamuEnbek Consulting. Барлық құқықтар қорғалған.  
+    </div>  
+</div>  
+
+<!-- Плавающая кнопка WhatsApp -->  
+<a href="https://wa.me/77754442221" class="wa-float">  
+    <i data-lucide="message-circle" color="white" size="32"></i>  
+</a>  
+
+<!-- МОДАЛЬНОЕ ОКНО -->  
+<div class="modal" id="infoModal">  
+    <div class="modal-content">  
+        <div style="margin-bottom: 20px;">  
+            <i id="mIcon" data-lucide="check-circle" size="40" color="var(--primary)"></i>  
+        </div>  
+        <h2 id="mTitle" style="color:white; margin-bottom:10px; font-family:'Unbounded'"></h2>  
+        <p id="mDesc" style="font-size:0.9rem; line-height:1.5; color:#aaa; margin-bottom:25px"></p>  
+          
+        <!-- Кнопка перехода на WhatsApp с конкретной услугой -->  
+        <button id="waBtn" class="modal-btn btn-wa" onclick="redirectToWa()">  
+            <i data-lucide="message-circle" size="20"></i> WhatsApp-қа жазу  
+        </button>  
+          
+        <button onclick="closeModal()" class="modal-btn btn-close">Жабу</button>  
+    </div>  
+</div>  
+
+<script>  
+    // Инициализация иконок  
+    lucide.createIcons();  
+
+    // Данные для модального окна  
+    const info = {  
+        grant: {  
+            t: '400 АЕК Грант',  
+            d: 'Мемлекеттік қайтарымсыз грант (1.5 млн теңгеге дейін). Бизнес-жоспар жазу, сертификат алу және комиссияға дайындық.',  
+            msg: 'Сәлеметсіз бе! Грант алу бойынша кеңес алғым келеді.'  
+        },  
+        pension: {  
+            t: 'Зейнетақы жинағы',  
+            d: 'Еңбек қабілеттілігінен айырылу, асыраушысынан айырылу немесе үй алу/емделу мақсатында зейнетақы шешу.',  
+            msg: 'Сәлеметсіз бе! Зейнетақы шешу бойынша сұрағым бар.'  
+        },  
+        ip: {  
+            t: 'ИП / ЖК Қызметтері',  
+            d: 'ИП ашу, жабу, режим өзгерту (Оңайлатылған/Бөлшек салық), кассалық аппарат қосу.',  
+            msg: 'Сәлеметсіз бе! ИП ашу/жабу бойынша жазып тұрмын.'  
+        },  
+        buh: {  
+            t: 'Бухгалтерлік қызметтер',  
+            d: '910, 870, 200, 100 формаларын тапсыру. Салықтық есептерді нөлдеу және айыппұлдарды тексеру.',  
+            msg: 'Сәлеметсіз бе! Бухгалтерлік қызмет қажет еді.'  
+        },  
+        posobia: {  
+            t: 'Жәрдемақылар (Пособия)',  
+            d: 'АСП (Атаулы әлеуметтік көмек), Көп балалы ана, Мүгедектік және Декреттік төлемдерді рәсімдеуге көмек.',  
+            msg: 'Сәлеметсіз бе! Жәрдемақы түрлері бойынша білгім келеді.'  
+        },  
+        egov: {  
+            t: 'Egov / ЭЦП',  
+            d: 'ЭЦП кілт алу, Жылжымайтын мүлік тіркеу, неке куәлігі, соттылық туралы анықтама және басқалар.',  
+            msg: 'Сәлеметсіз бе! Egov қызметтері бойынша көмек керек.'  
+        }  
+    };  
+
+    let currentMsg = "";  
+    const phone = "77754442221"; // Номер телефона  
+
+    function openModal(key) {  
+        document.getElementById('mTitle').innerText = info[key].t;  
+        document.getElementById('mDesc').innerText = info[key].d;  
+          
+        // Сохраняем сообщение для WhatsApp  
+        currentMsg = info[key].msg;  
+          
+        document.getElementById('infoModal').style.display = 'block';  
+          
+        // Перерисовываем иконки внутри модалки (если нужно)  
+        lucide.createIcons();  
+    }  
+
+    function redirectToWa() {  
+        // Формируем ссылку на WhatsApp  
+        const url = `https://wa.me/${phone}?text=${encodeURIComponent(currentMsg)}`;  
+        window.open(url, '_blank');  
+    }  
+
+    function closeModal() {  
+        document.getElementById('infoModal').style.display = 'none';  
+    }  
+
+    // Закрытие при клике вне окна  
+    window.onclick = function(e) {  
+        if(e.target.className == 'modal') closeModal();  
+    }  
+</script>
+
+</body>  
+</html>
